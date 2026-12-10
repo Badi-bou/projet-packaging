@@ -18,6 +18,7 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+docs = ["sphinx>=5", "sphinx-rtd-theme>=1.0"]
 
 [project.scripts]
 textools = "textools.cli:main"
@@ -27,4 +28,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "src"]
+norecursedirs = ["docs", ".venv", "build"]
 addopts = "--doctest-modules"

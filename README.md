@@ -80,12 +80,32 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
+## Documentation (Sphinx)
+
+La documentation complète est dans `docs/` et se génère avec Sphinx
+(la référence de l'API est tirée automatiquement des docstrings) :
+
+```bash
+pip install -e ".[docs]"
+sphinx-build -b html docs docs/_build/html
+```
+
+Puis ouvrir `docs/_build/html/index.html`. Sous Windows on peut aussi
+lancer `docs\make.bat html`.
+
+Les exemples de la documentation sont testables avec :
+
+```bash
+sphinx-build -b doctest docs docs/_build/doctest
+```
+
 ## Structure
 
 ```
 Pakage/
 ├── pyproject.toml      # configuration du package
 ├── README.md
+├── docs/               # documentation Sphinx (conf.py, pages .rst)
 ├── src/textools/
 │   ├── __init__.py     # API publique
 │   ├── __main__.py     # python -m textools
