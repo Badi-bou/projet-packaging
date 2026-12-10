@@ -1,19 +1,18 @@
 Tests
 =====
 
-Les tests utilisent ``pytest`` :
-
-* **tests unitaires** : ``tests/test_core.py`` et ``tests/test_cli.py`` ;
-* **tests de documentation** : les exemples ``>>>`` des docstrings sont
-  exécutés grâce à l'option ``--doctest-modules`` (configurée dans
-  ``pyproject.toml``).
+Les tests tournent avec pytest. Les tests unitaires sont dans
+``tests/test_core.py`` et ``tests/test_cli.py``. Les exemples ``>>>`` écrits
+dans les docstrings servent aussi de tests, car ``pyproject.toml`` active
+l'option ``--doctest-modules``.
 
 .. code-block:: bash
 
    pip install -e ".[dev]"
    pytest -v
 
-Les exemples de cette documentation sont eux aussi testables avec Sphinx :
+Sphinx peut aussi exécuter les exemples de cette documentation pour vérifier
+qu'ils donnent toujours le résultat affiché :
 
 .. code-block:: bash
 

@@ -1,24 +1,25 @@
 # textools
 
-Petit package Python d'analyse de texte : statistiques, fréquences de mots,
-détection de palindromes et nettoyage de texte. Il s'utilise comme
-bibliothèque **et** en ligne de commande.
+textools analyse des textes en français ou en anglais : il compte les mots et
+les caractères, classe les mots par fréquence, repère les palindromes et
+nettoie la ponctuation. On l'utilise depuis Python ou avec la commande
+`textools`.
 
 ## Installation
 
-Depuis le dossier du projet :
+Il faut Python 3.8 ou plus récent. Depuis le dossier du projet :
 
 ```bash
 pip install .
 ```
 
-En mode développement (avec les outils de test) :
+Pour travailler sur le code, installez-le en mode éditable avec pytest :
 
 ```bash
 pip install -e ".[dev]"
 ```
 
-Ou directement depuis GitHub :
+Vous pouvez aussi l'installer directement depuis GitHub :
 
 ```bash
 pip install git+https://github.com/flahshin/Pakage.git
@@ -36,10 +37,15 @@ clean_text("Élève, très doué !", remove_accents=True)  # 'eleve tres doue'
 text_stats("Le chat dort. Le chien joue !")
 ```
 
-## Interface en ligne de commande
+`text_stats` renvoie un dictionnaire avec le nombre de caractères (avec et
+sans espaces), de mots, de mots distincts et de phrases, ainsi que la longueur
+moyenne des mots.
 
-Après installation, la commande `textools` est disponible
-(ou `python -m textools`) :
+## Ligne de commande
+
+L'installation ajoute la commande `textools`. `python -m textools` fait la
+même chose. Le texte se passe en argument, dans un fichier avec `-f`, ou par
+l'entrée standard :
 
 ```bash
 textools stats "Le chat dort. Le chien joue !"
@@ -49,7 +55,11 @@ textools clean --no-accents "Élève, très doué !"
 echo "texte depuis stdin" | textools stats
 ```
 
-Options globales :
+Sans `--top`, `freq` affiche les 10 mots les plus fréquents. `palindrome`
+sort avec le code `0` si le texte est un palindrome et `2` sinon, ce qui
+permet de l'utiliser dans un script.
+
+Ces options se placent avant la sous-commande :
 
 | Option | Effet |
 |---|---|
@@ -57,49 +67,45 @@ Options globales :
 | `--log-file FICHIER` | Écrit aussi les logs dans un fichier |
 | `--version` | Affiche la version |
 
-`textools palindrome` renvoie le code de sortie `0` si c'est un palindrome, `2` sinon.
-
 ## Logging
 
-Le package utilise le module standard `logging` (un logger par module,
-`textools.core`, `textools.cli`). La bibliothèque n'impose aucune
-configuration (elle ajoute seulement un `NullHandler`) ; c'est la CLI qui
-configure le niveau selon `-v`.
+Chaque module a son propre logger (`textools.core`, `textools.cli`), créé
+avec le module standard `logging`. Le package lui-même ajoute seulement un
+`NullHandler` et ne choisit ni le niveau ni la destination des logs : c'est
+le programme qui l'utilise qui décide. La commande `textools` règle le niveau
+d'après `-v`.
 
 ## Tests
 
-Les tests utilisent `pytest` :
-
-- **tests unitaires** : `tests/test_core.py` et `tests/test_cli.py` ;
-- **tests de documentation** : les exemples des docstrings (`>>>`) sont
-  exécutés automatiquement grâce à `--doctest-modules` (configuré dans
-  `pyproject.toml`).
+Les tests tournent avec pytest. `tests/test_core.py` et `tests/test_cli.py`
+contiennent les tests unitaires. Les exemples `>>>` écrits dans les
+docstrings servent aussi de tests, car `pyproject.toml` active l'option
+`--doctest-modules`.
 
 ```bash
 pip install -e ".[dev]"
 pytest -v
 ```
 
-## Documentation (Sphinx)
+## Documentation Sphinx
 
-La documentation complète est dans `docs/` et se génère avec Sphinx
-(la référence de l'API est tirée automatiquement des docstrings) :
+La documentation complète se trouve dans `docs/`. Sphinx construit la page de
+référence de l'API à partir des docstrings du code.
 
 ```bash
 pip install -e ".[docs]"
 sphinx-build -b html docs docs/_build/html
 ```
 
-Puis ouvrir `docs/_build/html/index.html`. Sous Windows on peut aussi
-lancer `docs\make.bat html`.
-
-Les exemples de la documentation sont testables avec :
+Ouvrez ensuite `docs/_build/html/index.html`. Sous Windows, `docs\make.bat html`
+donne le même résultat. Pour vérifier que les exemples de la documentation
+donnent toujours le bon résultat :
 
 ```bash
 sphinx-build -b doctest docs docs/_build/doctest
 ```
 
-## Structure
+## Organisation des fichiers
 
 ```
 Pakage/

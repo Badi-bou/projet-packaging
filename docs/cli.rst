@@ -1,38 +1,43 @@
-Interface en ligne de commande
-==============================
+Ligne de commande
+=================
 
-Après installation, la commande ``textools`` est disponible
-(ou ``python -m textools``).
+L'installation ajoute la commande ``textools``. ``python -m textools`` fait la
+même chose.
 
-Le texte peut être passé en argument, lu depuis un fichier avec ``-f``,
-ou lu depuis l'entrée standard.
+Le texte se passe en argument, dans un fichier avec ``-f``, ou par l'entrée
+standard.
 
 Commandes
 ---------
 
 ``stats``
-   Affiche les statistiques générales du texte.
+   Affiche le nombre de caractères, de mots, de mots distincts et de phrases,
+   ainsi que la longueur moyenne des mots.
 
    .. code-block:: bash
 
       textools stats "Le chat dort. Le chien joue !"
 
 ``freq``
-   Affiche les mots les plus fréquents (``-n`` / ``--top``, 10 par défaut).
+   Affiche les mots les plus fréquents, 10 par défaut. ``-n`` ou ``--top``
+   change ce nombre.
 
    .. code-block:: bash
 
       textools freq --top 5 -f mon_texte.txt
 
 ``palindrome``
-   Teste si le texte est un palindrome. Code de sortie ``0`` si oui, ``2`` sinon.
+   Dit si le texte est un palindrome. La commande sort avec le code ``0`` si
+   c'est le cas et ``2`` sinon, ce qui permet de l'utiliser dans un script.
 
    .. code-block:: bash
 
       textools palindrome "Kayak"
 
 ``clean``
-   Nettoie le texte (``--no-accents`` pour retirer les accents).
+   Affiche le texte en minuscules, sans ponctuation à part les apostrophes
+   et les traits d'union. ``--no-accents``
+   retire aussi les accents.
 
    .. code-block:: bash
 
@@ -40,6 +45,8 @@ Commandes
 
 Options globales
 ----------------
+
+Ces options se placent avant la sous-commande.
 
 .. list-table::
    :header-rows: 1

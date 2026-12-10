@@ -1,7 +1,8 @@
 Référence de l'API
 ==================
 
-Cette page est générée automatiquement à partir des docstrings du code.
+Le contenu de cette page vient des docstrings du code : modifier une
+docstring met la page à jour à la prochaine génération.
 
 textools
 --------

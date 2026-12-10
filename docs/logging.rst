@@ -1,15 +1,15 @@
 Logging
 =======
 
-Le package utilise le module standard :mod:`logging`, avec un logger par
-module (``textools.core``, ``textools.cli``).
+Chaque module a son propre logger (``textools.core``, ``textools.cli``), créé
+avec le module standard :mod:`logging`.
 
-Comme le recommandent les bonnes pratiques pour une bibliothèque,
-``textools`` ne configure pas le logging : il ajoute seulement un
-:class:`logging.NullHandler`. C'est l'application qui choisit le niveau et
-la destination des logs.
+Le package ajoute seulement un :class:`logging.NullHandler`. Il ne choisit ni
+le niveau ni la destination des logs : c'est le programme qui l'utilise qui
+décide. Ainsi, importer ``textools`` ne fait apparaître aucun message tant
+que vous n'avez pas configuré le logging vous-même.
 
-Dans votre propre code :
+Pour voir les logs dans votre code :
 
 .. code-block:: python
 
@@ -19,5 +19,5 @@ Dans votre propre code :
    logging.basicConfig(level=logging.DEBUG)
    textools.count_words("un deux")   # affiche les logs de textools
 
-Depuis la ligne de commande, utilisez ``-v`` (INFO), ``-vv`` (DEBUG) et
-``--log-file`` pour enregistrer les logs dans un fichier.
+En ligne de commande, ``-v`` affiche les messages INFO, ``-vv`` les messages
+DEBUG, et ``--log-file`` les enregistre en plus dans un fichier.

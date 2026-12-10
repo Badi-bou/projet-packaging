@@ -1,21 +1,19 @@
 Installation
 ============
 
-Prérequis : Python 3.8 ou plus récent.
-
-Depuis le dossier du projet :
+Il faut Python 3.8 ou plus récent. Depuis le dossier du projet :
 
 .. code-block:: bash
 
    pip install .
 
-En mode développement, avec les outils de test et de documentation :
+Pour modifier le code, installez-le en mode éditable avec pytest et Sphinx :
 
 .. code-block:: bash
 
    pip install -e ".[dev,docs]"
 
-Directement depuis GitHub :
+Vous pouvez aussi l'installer directement depuis GitHub :
 
 .. code-block:: bash
 

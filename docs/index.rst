@@ -1,9 +1,9 @@
 Documentation de textools
 =========================
 
-**textools** est un petit package Python d'analyse de texte : statistiques,
-fréquences de mots, détection de palindromes et nettoyage de texte. Il
-s'utilise comme bibliothèque et en ligne de commande.
+textools analyse des textes : il compte les mots et les caractères, classe
+les mots par fréquence, repère les palindromes et nettoie la ponctuation. On
+l'utilise depuis Python ou avec la commande ``textools``.
 
 .. code-block:: python
 
